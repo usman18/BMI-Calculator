@@ -1,12 +1,12 @@
 import 'package:bmi_cal/components/custom_card.dart';
 import 'package:bmi_cal/utilities/constants.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ResultPage extends StatelessWidget {
   final String bmi;
   final String status;
 
-  const ResultPage({this.bmi, this.status});
+  const ResultPage({super.key, required this.bmi, required this.status});
 
   @override
   Widget build(BuildContext context) {
@@ -61,18 +61,20 @@ class ResultPage extends StatelessWidget {
                   ),
 
                   ListTile(
-                    title: RaisedButton(onPressed: () => Navigator.pop(context),
-                      padding: EdgeInsets.all(18),
-                      color: Theme.of(context).accentColor,
-                      child: Text('RE-CALCULATE',
+                    title: ElevatedButton(onPressed: () => Navigator.pop(context),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Theme.of(context).colorScheme.secondary,
+                        padding: const EdgeInsets.all(18),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(40)
+                        ),
+                      ),
+                      child: const Text('RE-CALCULATE',
                         style: TextStyle(
                           color: Colors.white,
                           letterSpacing: 1.5,
                           fontSize: 20
                         ),
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(40)
                       ),
                     ),
                   ),

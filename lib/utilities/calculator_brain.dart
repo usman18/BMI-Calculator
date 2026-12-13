@@ -3,9 +3,9 @@ import 'dart:math';
 class BMI {
         final int height;
         final int weight;
-        double _bmi;
+        late double _bmi;
 
-        BMI({this.height, this.weight});
+        BMI({required this.height, required this.weight});
 
         String calculateBMI() {
                 _bmi = weight / pow(height / 100, 2);

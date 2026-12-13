@@ -1,18 +1,20 @@
 import 'package:bmi_cal/components/controller_row.dart';
 import 'package:bmi_cal/utilities/calculator_brain.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../utilities/constants.dart';
 import '../components/custom_card.dart';
 import 'bmi_result.dart';
 
 class Home extends StatefulWidget {
+  const Home({super.key});
+
   @override
-  _HomeState createState() => _HomeState();
+  State<Home> createState() => _HomeState();
 }
 
 class _HomeState extends State<Home> {
-  Gender _selectedGender = Gender.Male;
+  Gender _selectedGender = Gender.male;
 
   int age = 21;
   int weight = 60;
@@ -120,7 +122,7 @@ class _HomeState extends State<Home> {
                         value: height.toDouble(),
                         min: 120,
                         max: 220,
-                        activeColor: Theme.of(context).accentColor,
+                        activeColor: Theme.of(context).colorScheme.secondary,
                         inactiveColor: Colors.grey[400],
                         onChanged: (double newValue) {
                           setState(() {
@@ -155,30 +157,30 @@ class _HomeState extends State<Home> {
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: <Widget>[
                             GestureDetector(
-                              child: Icon(
+                              child: FaIcon(
                                 FontAwesomeIcons.mars,
-                                color: _selectedGender == Gender.Male
+                                color: _selectedGender == Gender.male
                                     ? Colors.blue
                                     : Colors.grey[400],
                                 size: 40,
                               ),
                               onTap: () {
-                                _updateGender(Gender.Male);
+                                _updateGender(Gender.male);
                               },
                             ),
                             SizedBox(
                               width: 20,
                             ),
                             GestureDetector(
-                              child: Icon(
+                              child: FaIcon(
                                 FontAwesomeIcons.venus,
-                                color: _selectedGender == Gender.Female
+                                color: _selectedGender == Gender.female
                                     ? Colors.pink
                                     : Colors.grey[400],
                                 size: 40,
                               ),
                               onTap: () {
-                                _updateGender(Gender.Female);
+                                _updateGender(Gender.female);
                               },
                             ),
                           ],
@@ -202,7 +204,7 @@ class _HomeState extends State<Home> {
                     );
                   }));
                 },
-                child: Icon(FontAwesomeIcons.calculator),
+                child: FaIcon(FontAwesomeIcons.calculator),
               ),
             ),
           ],
@@ -211,8 +213,8 @@ class _HomeState extends State<Home> {
     );
   }
 
-  _updateGender(Gender gender) {
-    print(gender.toString());
+  void _updateGender(Gender gender) {
+    debugPrint(gender.toString());
     setState(() {
       _selectedGender = gender;
     });
